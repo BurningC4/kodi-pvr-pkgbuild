@@ -2,7 +2,7 @@
 
 pkgname=kodi-addon-pvr-dvbviewer
 pkgbase=${pkgname}
-pkgver=21.1.3
+pkgver=21.2.0
 pkgrel=1
 pkgdesc="Kodi's DVBViewer client addon"
 arch=('i686' 'x86_64' 'armv6h' 'armv7h' 'aarch64')
@@ -11,15 +11,15 @@ license=('GPL')
 groups=('kodi-addons')
 makedepends=('cmake' 'kodi-platform' 'git' 'kodi-dev')
 depends=('kodi' 'p8-platform')
-source=("pvr.dvbviewer.tar.gz::https://github.com/kodi-pvr/pvr.dvbviewer/archive/419c4b5bc2b6733b59570e86994d7e183a995f48.tar.gz")
-sha512sums=('99972afa22e064e9b11bca4be202e713511f34431df79c21923295d06eb89e15cf7c6f245a0005874c30f0f57ca26fb36c223591d7c6ddcc8d4c0c4e4754d369')
+source=("pvr.dvbviewer.tar.gz::https://github.com/kodi-pvr/pvr.dvbviewer/archive/b3314f20166f0d8a59c77ba94f40b68783ec2b6b.tar.gz")
+sha512sums=('f0223a03b75850c184be9a865576764da922511f7932ab51b867435837ef8fed702857c4b3d96a1eaccedb16b460133e2b3f7a411c0573f3e0362b6546deba1b')
 
 _prefix='/usr'
 
 build() {
   msg "Starting make..."
 
-  cd "$srcdir/pvr.dvbviewer-419c4b5bc2b6733b59570e86994d7e183a995f48"
+  cd "$srcdir/pvr.dvbviewer-b3314f20166f0d8a59c77ba94f40b68783ec2b6b"
   mkdir -p build && pushd build
   cmake \
     -DCMAKE_INSTALL_PREFIX=$_prefix \
@@ -30,6 +30,6 @@ build() {
 }
 
 package() {
-  cd "$srcdir/pvr.dvbviewer-419c4b5bc2b6733b59570e86994d7e183a995f48/build"
+  cd "$srcdir/pvr.dvbviewer-b3314f20166f0d8a59c77ba94f40b68783ec2b6b/build"
   make DESTDIR="$pkgdir" install
 }
